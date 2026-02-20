@@ -1,0 +1,52 @@
+{
+  "agent_name": "Insight Synthesis Agent",
+  "agent_id": "6997c718ea437a36da816277",
+  "description": "Processes retrieved papers to generate concise summaries, extract key insights, and compile a structured weekly digest organized by topic",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "weekly_highlights": "string",
+    "digest_date": "string",
+    "total_papers": "number",
+    "topic_digests": [
+      {
+        "topic": "string",
+        "paper_count": "number",
+        "papers": [
+          {
+            "title": "string",
+            "authors": "string",
+            "summary": "string",
+            "key_insights": [
+              "string"
+            ],
+            "arxiv_link": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "example_response": {
+    "weekly_highlights": "sample string",
+    "digest_date": "sample string",
+    "total_papers": 0,
+    "topic_digests": [
+      {
+        "topic": "sample string",
+        "paper_count": 0,
+        "papers": [
+          {
+            "title": "sample string",
+            "authors": "sample string",
+            "summary": "sample string",
+            "key_insights": [
+              "sample string"
+            ],
+            "arxiv_link": "sample string"
+          }
+        ]
+      }
+    ]
+  }
+}

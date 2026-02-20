@@ -1,0 +1,54 @@
+{
+  "agent_name": "Research Coordinator",
+  "agent_id": "6997c745ea437a36da81627f",
+  "description": "Coordinates the weekly research pipeline \u2014 routes saved topics to search agent, passes results to synthesis agent, aggregates final digest for email delivery",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "status": "string",
+    "weekly_highlights": "string",
+    "digest_date": "string",
+    "total_papers": "number",
+    "topic_digests": [
+      {
+        "topic": "string",
+        "paper_count": "number",
+        "papers": [
+          {
+            "title": "string",
+            "authors": "string",
+            "summary": "string",
+            "key_insights": [
+              "string"
+            ],
+            "arxiv_link": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "example_response": {
+    "status": "sample string",
+    "weekly_highlights": "sample string",
+    "digest_date": "sample string",
+    "total_papers": 0,
+    "topic_digests": [
+      {
+        "topic": "sample string",
+        "paper_count": 0,
+        "papers": [
+          {
+            "title": "sample string",
+            "authors": "sample string",
+            "summary": "sample string",
+            "key_insights": [
+              "sample string"
+            ],
+            "arxiv_link": "sample string"
+          }
+        ]
+      }
+    ]
+  }
+}

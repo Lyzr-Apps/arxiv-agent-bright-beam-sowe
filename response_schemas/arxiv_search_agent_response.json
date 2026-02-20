@@ -1,0 +1,42 @@
+{
+  "agent_name": "ArXiv Search Agent",
+  "agent_id": "6997c72aea437a36da816279",
+  "description": "Searches ArXiv for recent papers matching user's selected topics using proper ArXiv categories and keywords, returns paper metadata with correct absolute ArXiv links",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "topic_results": [
+      {
+        "topic": "string",
+        "papers": [
+          {
+            "title": "string",
+            "authors": "string",
+            "abstract": "string",
+            "published_date": "string",
+            "arxiv_link": "string",
+            "arxiv_id": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "example_response": {
+    "topic_results": [
+      {
+        "topic": "sample string",
+        "papers": [
+          {
+            "title": "sample string",
+            "authors": "sample string",
+            "abstract": "sample string",
+            "published_date": "sample string",
+            "arxiv_link": "sample string",
+            "arxiv_id": "sample string"
+          }
+        ]
+      }
+    ]
+  }
+}

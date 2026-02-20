@@ -1,0 +1,95 @@
+{
+  "app_name": "ArXiv Research Monitor",
+  "created_at": "2026-02-20T02:30:00Z",
+  "agents": {
+    "arxiv_search_agent": {
+      "agent_id": "6997c72aea437a36da816279",
+      "name": "ArXiv Search Agent",
+      "type": "sub-agent",
+      "description": "Searches ArXiv for recent papers matching user's selected topics using proper ArXiv categories and keywords, returns paper metadata with correct absolute ArXiv links",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": ["ARXIV_SEARCH_PAPERS", "ARXIV_GET_PAPER_METADATA"],
+      "response_schema_file": "response_schemas/arxiv_search_agent_response.json"
+    },
+    "insight_synthesis_agent": {
+      "agent_id": "6997c718ea437a36da816277",
+      "name": "Insight Synthesis Agent",
+      "type": "sub-agent",
+      "description": "Processes retrieved papers to generate concise summaries, extract key insights, and compile a structured weekly digest organized by topic",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.5,
+      "top_p": 0.95,
+      "tools": [],
+      "response_schema_file": "response_schemas/insight_synthesis_agent_response.json"
+    },
+    "research_coordinator": {
+      "agent_id": "6997c745ea437a36da81627f",
+      "name": "Research Coordinator",
+      "type": "manager",
+      "description": "Coordinates the weekly research pipeline -- routes saved topics to search agent, passes results to synthesis agent, aggregates final digest for email delivery",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "tools": [],
+      "managed_agents": [
+        {
+          "id": "6997c72aea437a36da816279",
+          "name": "ArXiv Search Agent"
+        },
+        {
+          "id": "6997c718ea437a36da816277",
+          "name": "Insight Synthesis Agent"
+        }
+      ],
+      "response_schema_file": "response_schemas/research_coordinator_response.json"
+    },
+    "email_delivery_agent": {
+      "agent_id": "6997c74682553f2b07a0dc10",
+      "name": "Email Delivery Agent",
+      "type": "independent",
+      "description": "Formats the compiled research digest into a well-structured email and sends it to the user's configured email address via Gmail",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": ["GMAIL_SEND_EMAIL"],
+      "response_schema_file": "response_schemas/email_delivery_agent_response.json"
+    }
+  },
+  "schedules": {
+    "weekly_research_digest": {
+      "schedule_id": "6997c74d399dfadeac37c1a0",
+      "agent_id": "6997c745ea437a36da81627f",
+      "agent_name": "Research Coordinator",
+      "cron_expression": "0 8 * * 1",
+      "timezone": "Asia/Kolkata",
+      "message": "Run the weekly ArXiv research pipeline for all saved topics",
+      "is_active": true,
+      "next_run_time": "2026-02-23T08:00:00+05:30",
+      "max_retries": 2,
+      "retry_delay": 300
+    }
+  },
+  "workflow": {
+    "nodes": [
+      {"id": "input_node", "type": "Input", "label": "Scheduled Trigger / Run Now", "nodeCategory": "input"},
+      {"id": "research_coordinator", "type": "Agent", "label": "Research Coordinator (Manager)", "nodeCategory": "agent"},
+      {"id": "arxiv_search_agent", "type": "Agent", "label": "ArXiv Search Agent", "nodeCategory": "agent"},
+      {"id": "insight_synthesis_agent", "type": "Agent", "label": "Insight Synthesis Agent", "nodeCategory": "agent"},
+      {"id": "email_delivery_agent", "type": "Agent", "label": "Email Delivery Agent", "nodeCategory": "agent"},
+      {"id": "output_node", "type": "Output", "label": "Email Digest Sent", "nodeCategory": "end"}
+    ],
+    "edges": [
+      {"source": "input_node", "target": "research_coordinator"},
+      {"source": "research_coordinator", "target": "arxiv_search_agent"},
+      {"source": "research_coordinator", "target": "insight_synthesis_agent"},
+      {"source": "research_coordinator", "target": "email_delivery_agent"},
+      {"source": "email_delivery_agent", "target": "output_node"}
+    ]
+  }
+}
